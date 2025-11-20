@@ -1,0 +1,45 @@
+version: "3.1"
+rules:
+  - rule: Activate appointment form
+    steps:
+      - intent: book_appointment
+      - action: appointment_form
+      - active_loop: appointment_form
+
+  - rule: Submit appointment form
+    condition:
+      - active_loop: appointment_form
+    steps:
+      - action: appointment_form
+      - active_loop: null
+      - action: action_schedule_appointment
+
+  - rule: Activate lead form
+    steps:
+      - intent: lead_qualification
+      - action: lead_form
+      - active_loop: lead_form
+
+  - rule: Submit lead form
+    condition:
+      - active_loop: lead_form
+    steps:
+      - action: lead_form
+      - active_loop: null
+      - action: action_score_lead
+
+  - rule: Handle privacy questions
+    steps:
+      - intent: ask_privacy
+      - action: utter_privacy
+
+  - rule: Handle opt out
+    steps:
+      - intent: opt_out
+      - action: action_handle_opt_out
+      - action: utter_opted_out
+
+  - rule: Default fallback
+    steps:
+      - intent: nlu_fallback
+      - action: action_default_fallback

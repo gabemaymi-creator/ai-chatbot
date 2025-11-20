@@ -1,0 +1,8 @@
+__pycache__/
+.venv/
+models/
+reports/
+exports/
+*.pyc
+*.pyo
+.DS_Store

@@ -1,0 +1,32 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 # actions.py\
+\
+from rasa_sdk import Action, Tracker\
+from rasa_sdk.executor import CollectingDispatcher\
+\
+class ActionBookAppointment(Action):\
+    def name(self):\
+        return "action_book_appointment"\
+\
+    def run(self, dispatcher, tracker, domain):\
+        date = tracker.get_slot('date')\
+        time = tracker.get_slot('time')\
+        dispatcher.utter_message(f"Appointment booked for \{date\} at \{time\}.")\
+        return []\
+\
+class ActionQualifyLead(Action):\
+    def name(self):\
+        return "action_qualify_lead"\
+\
+    def run(self, dispatcher, tracker, domain):\
+        budget = tracker.get_slot('budget')\
+        team_size = tracker.get_slot('team_size')\
+        dispatcher.utter_message(f"Lead recorded: budget \{budget\}, team size \{team_size\}. We'll follow up soon!")\
+        return []\
+}

@@ -1,0 +1,48 @@
+version: "3.1"
+nlu:
+  - intent: greet
+    examples: |
+      - hi
+      - hello
+      - hey chatbot
+  - intent: goodbye
+    examples: |
+      - bye
+      - thanks, bye
+      - talk later
+  - intent: faq
+    examples: |
+      - what services do you offer?
+      - do you take walk ins?
+      - how much does it cost?
+  - intent: book_appointment
+    examples: |
+      - I need to book a [consultation](service_type)
+      - schedule [installation](service_type) on [Friday](appointment_date)
+      - book an appointment
+  - intent: provide_contact
+    examples: |
+      - email me at [alex@example.com](email)
+      - my number is [555-123-4455](phone)
+      - contact me by phone
+  - intent: lead_qualification
+    examples: |
+      - I want a quote for [premium](service_type)
+      - my budget is [5000](budget)
+      - can you help me decide what to buy?
+  - intent: request_handoff
+    examples: |
+      - connect me to a person
+      - I want to talk to a human
+  - intent: opt_out
+    examples: |
+      - don't save my data
+      - please forget this conversation
+  - intent: provide_consent
+    examples: |
+      - you can store my info
+      - I consent to data collection
+  - intent: ask_privacy
+    examples: |
+      - how do you handle my data?
+      - what happens to my information?

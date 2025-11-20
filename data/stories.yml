@@ -1,0 +1,46 @@
+version: "3.1"
+stories:
+  - story: happy path faq with provenance
+    steps:
+      - intent: greet
+      - action: utter_greet
+      - intent: faq
+      - action: action_provide_faq
+      - action: utter_source_attribution
+
+  - story: appointment booking with consent and redaction
+    steps:
+      - intent: book_appointment
+      - action: action_log_consent
+      - slot_was_set:
+          - consent_given: true
+      - action: appointment_form
+      - active_loop: appointment_form
+      - slot_was_set:
+          - service_type: consultation
+          - appointment_date: tomorrow
+          - appointment_time: 10am
+      - active_loop: null
+      - action: action_schedule_appointment
+
+  - story: lead qualification with opt-out
+    steps:
+      - intent: lead_qualification
+      - action: action_log_consent
+      - action: lead_form
+      - active_loop: lead_form
+      - slot_was_set:
+          - budget: 5000
+      - active_loop: null
+      - action: action_score_lead
+      - intent: opt_out
+      - action: action_handle_opt_out
+      - slot_was_set:
+          - opt_out: true
+      - action: utter_opted_out
+
+  - story: human handoff
+    steps:
+      - intent: request_handoff
+      - action: utter_handoff
+      - action: action_handle_opt_out

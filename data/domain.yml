@@ -1,0 +1,112 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - faq
+  - book_appointment
+  - provide_contact
+  - lead_qualification
+  - deny
+  - affirm
+  - request_handoff
+  - opt_out
+  - provide_consent
+  - ask_privacy
+  - fallback
+
+entities:
+  - service_type
+  - appointment_date
+  - appointment_time
+  - name
+  - email
+  - phone
+  - budget
+  - intent_source
+
+slots:
+  service_type:
+    type: text
+    influence_conversation: true
+  appointment_date:
+    type: text
+    influence_conversation: true
+  appointment_time:
+    type: text
+    influence_conversation: true
+  contact_method:
+    type: text
+    influence_conversation: true
+  email:
+    type: text
+    influence_conversation: false
+  phone:
+    type: text
+    influence_conversation: false
+  consent_given:
+    type: bool
+    influence_conversation: true
+    initial_value: false
+  opt_out:
+    type: bool
+    influence_conversation: true
+    initial_value: false
+  lead_score:
+    type: float
+    influence_conversation: false
+  provenance:
+    type: text
+    influence_conversation: false
+
+responses:
+  utter_greet:
+    - text: "Hi there! I can answer FAQs, book an appointment, or connect you with a human. What do you need?"
+  utter_goodbye:
+    - text: "Thanks for visiting. If you need anything else later, I'm here."
+  utter_fallback:
+    - text: "I didn't catch that. Can you rephrase or pick one: FAQ, booking, or human support?"
+  utter_ask_service_type:
+    - text: "Which service do you want to book?"
+  utter_ask_appointment_date:
+    - text: "What date works for you?"
+  utter_ask_appointment_time:
+    - text: "What time works?"
+  utter_ask_contact_method:
+    - text: "How should we follow up? Share an email or phone, or say 'skip'."
+  utter_ack_consent:
+    - text: "Got it. We'll only store details needed to schedule."
+  utter_opted_out:
+    - text: "No problem. I won't store your details. Want general info instead?"
+  utter_privacy:
+    - text: "We collect minimal info to help with your request. You can opt out anytime and we redact PII in logs."
+  utter_handoff:
+    - text: "I'll pass this to a human teammate. Please share preferred contact if you haven't already."
+  utter_source_attribution:
+    - text: "This answer is based on our FAQ knowledge base (v1)."
+
+forms:
+  appointment_form:
+    required_slots:
+      - service_type
+      - appointment_date
+      - appointment_time
+      - contact_method
+
+  lead_form:
+    required_slots:
+      - service_type
+      - budget
+      - contact_method
+
+actions:
+  - action_schedule_appointment
+  - action_score_lead
+  - action_provide_faq
+  - action_handle_opt_out
+  - action_log_consent
+  - action_default_fallback
+
+session_config:
+  session_expiration_time: 30
+  carry_over_slots_to_new_session: false

@@ -1,0 +1,64 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\pard\tx566\tx1133\tx1700\tx2267\tx2834\tx3401\tx3968\tx4535\tx5102\tx5669\tx6236\tx6803\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 version: "3.1"\
+\
+intents:\
+  - greet\
+  - faq\
+  - book_appointment\
+  - provide_appointment_info\
+  - qualify_lead\
+  - provide_lead_info\
+  - goodbye\
+\
+entities:\
+  - service\
+  - date\
+  - time\
+  - location\
+  - budget\
+  - team_size\
+\
+slots:\
+  service:\
+    type: text\
+  date:\
+    type: text\
+  time:\
+    type: text\
+  location:\
+    type: text\
+  budget:\
+    type: text\
+  team_size:\
+    type: text\
+\
+responses:\
+  utter_greet:\
+    - text: "Hello! How can I help you today?"\
+  utter_faq_business_hours:\
+    - text: "Our business hours are Monday to Friday, 9am to 6pm."\
+  utter_faq_contact_support:\
+    - text: "You can reach support at support@example.com or call 555-1234."\
+  utter_faq_location:\
+    - text: "We are located in Guaynabo, Puerto Rico."\
+  utter_faq_services:\
+    - text: "We offer consulting, software development, and support."\
+  utter_ask_appointment_date:\
+    - text: "What day and time would you like the appointment?"\
+  utter_ask_lead_budget:\
+    - text: "What is your approximate monthly budget?"\
+  utter_ask_lead_team_size:\
+    - text: "How many people are on your team?"\
+  utter_goodbye:\
+    - text: "Thank you for chatting! Have a great day."\
+\
+actions:\
+  - action_book_appointment\
+  - action_qualify_lead\
+}

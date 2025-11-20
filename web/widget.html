@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chatbot Web Widget</title>
+  <style>
+    body { font-family: "Inter", system-ui, -apple-system, sans-serif; background: linear-gradient(135deg, #0f172a, #1e293b); color: #e2e8f0; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+    .card { background: #0b1221; padding: 2rem; border-radius: 16px; box-shadow: 0 10px 40px rgba(0,0,0,0.4); width: min(420px, 90vw); }
+    h1 { margin: 0 0 0.5rem; font-weight: 700; }
+    p { margin: 0 0 1rem; line-height: 1.5; color: #cbd5e1; }
+    code { background: #111827; color: #c084fc; padding: 0.2rem 0.4rem; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Embed the Chatbot</h1>
+    <p>Drop this page on your site during testing. Point the socketUrl to your Rasa server.</p>
+    <p><code>npm i rasa-webchat</code> is optional; CDN is used here.</p>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/rasa-webchat/lib/index.min.js"></script>
+  <script>
+    WebChat.default({
+      selector: "body",
+      initPayload: "/greet",
+      socketUrl: "http://localhost:5005",
+      socketPath: "/socket.io/",
+      title: "AI Chatbot",
+      subtitle: "FAQ • Booking • Leads",
+      params: { storage: "session" },
+      customData: { language: "en" },
+      theme: {
+        primary: "#22d3ee",
+        secondary: "#0ea5e9",
+        card: "#0b1221",
+        text: "#e2e8f0"
+      }
+    });
+  </script>
+</body>
+</html>

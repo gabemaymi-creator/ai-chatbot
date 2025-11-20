@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - name: Install deps
+        run: |
+          python -m venv .venv
+          source .venv/bin/activate
+          pip install --upgrade pip
+          pip install -r requirements.txt
+      - name: Lint YAML
+        run: |
+          source .venv/bin/activate
+          python - <<'PY'
+import glob,sys,yaml
+for path in glob.glob('*.yml')+glob.glob('data/*.yml'):
+    with open(path) as f:
+        yaml.safe_load(f)
+print('YAML syntax OK')
+PY
+      - name: Tests & evaluation
+        run: |
+          source .venv/bin/activate
+          pytest
+          ./scripts/train.sh
+          ./scripts/evaluate.sh
+          python scripts/evaluate_nlu.py
+          python scripts/evaluate_stories.py
